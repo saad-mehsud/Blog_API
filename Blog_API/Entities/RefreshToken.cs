@@ -31,5 +31,12 @@ public class RefreshToken
             .WithOne(u => u.refreshToken)
             .HasForeignKey<RefreshToken>(rt => rt.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+        //Configures a conversion to string for the status property
+        //This is done to apply a constraint so that
+        //the status property can only have the values Active, Revoked, and Expired
+        modelBuilder.Entity<RefreshToken>()
+            .Property(rt => rt.status)
+            .HasMaxLength(20)
+            .HasConversion<string>();
     }
 }

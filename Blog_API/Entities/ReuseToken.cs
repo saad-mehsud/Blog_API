@@ -26,5 +26,12 @@ public class ReuseToken
             .WithOne(t => t.ReuseToken)
             .HasForeignKey<ReuseToken>(rt => rt.TokenId)
             .OnDelete(DeleteBehavior.Cascade);
+        //Configures a conversion to string for the ReuseResult property
+        //This is done to apply a constraint so that
+        //the ReuseResult property can have values defined in the TokenReuseResult enum
+        modelBuilder.Entity<ReuseToken>()
+            .Property(rt => rt.ReuseResult)
+            .HasMaxLength(20)
+            .HasConversion<string>();
     }
 }
