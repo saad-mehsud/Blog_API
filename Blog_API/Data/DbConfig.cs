@@ -19,6 +19,11 @@ public class DbConfig : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        
+        Blog.OnModelCreating(modelBuilder);
+        User.OnModelCreating(modelBuilder);
+        RefreshToken.OnModelCreating(modelBuilder);
+        ReuseToken.OnModelCreating(modelBuilder);
+        Comment.OnModelCreating(modelBuilder);
+        Category.OnModelCreating(modelBuilder);
     }
 }

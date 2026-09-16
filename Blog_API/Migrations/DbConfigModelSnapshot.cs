@@ -76,6 +76,9 @@ namespace Blog_API.Migrations
 
                     b.HasKey("CategoryId");
 
+                    b.HasIndex("CategoryName")
+                        .IsUnique();
+
                     b.ToTable("categories");
                 });
 
@@ -121,12 +124,17 @@ namespace Blog_API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("status")
-                        .HasColumnType("integer");
+                    b.Property<string>("status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.HasKey("refreshTokenId");
 
                     b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.HasIndex("refreshToken")
                         .IsUnique();
 
                     b.ToTable("refreshTokens");
@@ -141,8 +149,10 @@ namespace Blog_API.Migrations
                     b.Property<DateTime>("ReuseDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("ReuseResult")
-                        .HasColumnType("integer");
+                    b.Property<string>("ReuseResult")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<Guid>("TokenId")
                         .HasColumnType("uuid");
@@ -183,6 +193,9 @@ namespace Blog_API.Migrations
 
                     b.HasKey("userId");
 
+                    b.HasIndex("email")
+                        .IsUnique();
+
                     b.ToTable("users");
                 });
 
@@ -190,7 +203,8 @@ namespace Blog_API.Migrations
                 {
                     b.HasOne("Blog_API.Entities.Category", "category")
                         .WithMany("Blogs")
-                        .HasForeignKey("CategoryId");
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Blog_API.Entities.User", "user")
                         .WithMany("Blogs")
