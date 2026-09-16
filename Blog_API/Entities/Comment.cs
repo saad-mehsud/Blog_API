@@ -12,6 +12,8 @@ public class Comment
     
     public static void OnModelCreating(ModelBuilder modelBuilder)
     {
+        //Configures 1-to-M relationship between Comment and Blog
+        //A comment can only belong to one blog, but a blog can have many comments
         modelBuilder.Entity<Comment>()
             .HasOne(c => c.Blog)
             .WithMany(b => b.Comments)

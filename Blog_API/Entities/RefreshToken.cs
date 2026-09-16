@@ -19,9 +19,13 @@ public class RefreshToken
     public RefreshTokenStatus status { get; set; }
     public User User { get; set; }
     public Guid UserId { get; set; }
+    public ReuseToken ReuseToken { get; set; }
     public static void OnModelCreating(ModelBuilder modelBuilder)
     {
+        //Configures a Unique index on the RefreshToken table
         modelBuilder.Entity<RefreshToken>().HasIndex(r => r.refreshToken).IsUnique();
+        //Configures 1-to-1 relationship between RefreshToken and User
+        //A user can only have one refresh token,and also a refresh token can only belong to one user
         modelBuilder.Entity<RefreshToken>()
             .HasOne(rt => rt.User)
             .WithOne(u => u.refreshToken)

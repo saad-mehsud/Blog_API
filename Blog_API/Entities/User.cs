@@ -10,7 +10,6 @@ public class User
     public string lName { get; set; }
     public string email { get; set; }
     public string passwordHash { get; set; }
-    public Guid refreshTokenId { get; set; }
     public RefreshToken refreshToken { get; set; }
     public ICollection<Blog> Blogs { get; set; } = new List<Blog>();
     public static void OnModelCreating(ModelBuilder modelBuilder)
