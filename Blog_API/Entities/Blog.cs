@@ -13,7 +13,7 @@ public class Blog
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
     public Guid userid { get; set; }
     public Category? category { get; set; }
-    public Guid CategoryId { get; set; }
+    public Guid? CategoryId { get; set; }
     public User user { get; set; }
     public static void OnModelCreating(ModelBuilder modelBuilder)
     {
