@@ -1,0 +1,31 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Blog_API.Entities;
+
+public enum RefreshTokenStatus
+{
+    Active,
+    Revoked,
+    Expired
+}
+[PrimaryKey(nameof(refreshTokenId))]
+public class RefreshToken
+{
+    public Guid refreshTokenId { get; set; }
+    public string refreshToken { get; set; }
+    public DateTime CreationDate { get; set; }
+    public DateTime ExpirationDate { get; set; }
+    public RefreshTokenStatus status { get; set; }
+    public User User { get; set; }
+    public Guid UserId { get; set; }
+    public static void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<RefreshToken>().HasIndex(r => r.refreshToken).IsUnique();
+        modelBuilder.Entity<RefreshToken>()
+            .HasOne(rt => rt.User)
+            .WithOne(u => u.refreshToken)
+            .HasForeignKey<RefreshToken>(rt => rt.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+}
