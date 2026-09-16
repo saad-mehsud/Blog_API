@@ -13,15 +13,8 @@ builder.Services.AddControllers();
 builder.Services.AddHealthChecks();
 builder.Services.AddDbContext<DbConfig>(options =>
 {
-    try
-    {
-        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")!);
-        Console.WriteLine("Database connection established successfully.");
-    }
-    catch (Exception e)
-    {
-        Console.Error.WriteLine($"Error: {e.Message}");
-    }
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")!); 
+    
 });
 var app = builder.Build();
 
