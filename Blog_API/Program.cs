@@ -1,16 +1,20 @@
 using Blog_API.Data;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Blog_API.Utils;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Console;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
+using Microsoft.AspNetCore;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks()
+    .AddCheck<HealthCheck>("healthcheck")
+    .AddNpgSql(builder.Configuration.GetConnectionString("DefaultConnection")!);
 builder.Services.AddDbContext<DbConfig>(options =>
 {
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")!); 
@@ -28,5 +32,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapControllers();
-app.MapHealthChecks("/health");
+app.MapHealthChecks("/health", new HealthCheckOptions()
+{
+    ResponseWriter = HealthCheck.WriteResponse
+});
 app.Run();
