@@ -32,7 +32,7 @@ public class HealthCheck:IHealthCheck
             {
                 jsonWriter.WriteStartObject(healthReportEntry.Key);
                 jsonWriter.WriteString("status",
-                    report.Entries.Values.ToString());
+                    healthReportEntry.Value.Status.ToString());
                 jsonWriter.WriteString("description",
                     healthReportEntry.Value.Description);
                 jsonWriter.WriteStartObject("data");
