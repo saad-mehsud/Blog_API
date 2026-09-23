@@ -6,7 +6,6 @@ public class Blog
 {
     public Guid BlogId { get; set; }
     public string BlogName { get; set; }
-    public string Category { get; set; }
     public DateTime PublishDate { get; set; }
     public int CommentCount { get; set; } = 0;
     public string ContentPath { get; set; }

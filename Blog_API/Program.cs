@@ -1,4 +1,7 @@
+using Blog_API.Controllers;
 using Blog_API.Data;
+using Blog_API.Exceptions;
+using Blog_API.Services;
 using Blog_API.Utils;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -15,6 +18,15 @@ builder.Services.AddControllers();
 builder.Services.AddHealthChecks()
     .AddCheck<HealthCheck>("healthcheck")
     .AddNpgSql(builder.Configuration.GetConnectionString("DefaultConnection")!);
+
+//Error Handling
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+//Service Registration
+builder.Services.AddTransient<IUserService,UserService>();
+
+
 builder.Services.AddDbContext<DbConfig>(options =>
 {
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")!); 
@@ -29,7 +41,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-
+app.UseExceptionHandler("/error");
 app.UseHttpsRedirection();
 app.MapControllers();
 app.MapHealthChecks("/health", new HealthCheckOptions()

@@ -13,8 +13,7 @@ public class GlobalExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
-        logger.LogError($"An Error Occured:{exception.GetType()}");
-
+        logger.LogError($"An Error Occured:{exception.GetType()} \n Error Message:{exception.Message} \n Stack Trace:{exception.StackTrace}");
         httpContext.Response.StatusCode = exception switch
         {
             BadRequestException => StatusCodes.Status500InternalServerError,

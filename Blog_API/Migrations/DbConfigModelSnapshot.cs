@@ -32,10 +32,6 @@ namespace Blog_API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<Guid?>("CategoryId")
                         .HasColumnType("uuid");
 
@@ -175,6 +171,9 @@ namespace Blog_API.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime>("createdDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("email")
                         .IsRequired()
                         .HasColumnType("text");
@@ -188,6 +187,10 @@ namespace Blog_API.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("passwordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("role")
                         .IsRequired()
                         .HasColumnType("text");
 
