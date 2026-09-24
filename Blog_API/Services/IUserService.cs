@@ -7,4 +7,8 @@ public interface IUserService
 {
     public Task<User> RegisterUserAsync(RegisterUserDTO user);
     public Task<List<User>> GetAllUsersAsync();
+    public Task<User> GetUserByEmailAsync(string email);
+    public Task<bool> DeleteUserAsync(Guid userId);
+    public Task<bool> UpdateUserAsync(Guid userId, User user);
+    
 }

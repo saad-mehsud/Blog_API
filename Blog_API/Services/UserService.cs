@@ -34,4 +34,47 @@ public class UserService(DbConfig context) : IUserService
     {
         return await context.users.ToListAsync();
     }
+
+    public async Task<User> GetUserByEmailAsync(string email)
+    {
+        User user = await context.users.FirstOrDefaultAsync(u => u.email == email);
+        if (user is null)
+        {
+            throw new NotFoundException("User not found");
+        }
+        else
+        {
+            return user;
+        }
+    }
+
+    public async Task<bool> DeleteUserAsync(Guid userId)
+    {
+        User user = await context.users.FindAsync(userId);
+        if (user is null)
+        {
+            throw new NotFoundException("User not found");
+            
+        }
+        else
+        {
+            context.users.Remove(user);
+            bool rowsChanged = await context.SaveChangesAsync()>0;
+            return rowsChanged;
+        }
+    }
+
+    public async Task<bool> UpdateUserAsync(Guid userId, User user)
+    {
+        if (!(await context.users.AnyAsync(u => u.userId == userId)))
+        {
+            throw new NotFoundException("User not found");
+        }
+        else
+        {
+            context.Update(user);
+            bool rowsChanged = await context.SaveChangesAsync()>0;
+            return rowsChanged;
+        }
+    }
 }
